@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/niccolovlnt/cloudnativefundamentals.git
+    repoURL: https://github.com/ma13w/M-cloudnativefundamentals.git
     targetRevision: main
     path: lesson3/manifests
   destination:
@@ -16,7 +16,7 @@ spec:
     namespace: cnf
   syncPolicy:
     automated:
-      prune: true
-      selfHeal: true
+      prune: true # se ci sono risorse in più le elimina
+      selfHeal: true # se trovi conflitti -> guarda il codice git
     syncOptions:
-      - CreateNamespace=true
+      - CreateNamespace=true # crea il namespace se non esiste
