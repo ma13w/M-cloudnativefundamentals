@@ -9,7 +9,7 @@ metadata:
   namespace: cnf
 spec:
   podSelector: {}          # vuoto = tutti i Pod del namespace
-  policyTypes: [Ingress]
+  policyTypes: [Ingress]   # su tutti i pod selezionati non ci deve essere nessuna richiesta in ingresso (in uscita si)
 ---
 # 2) mongo raggiungibile solo dai Pod web
 apiVersion: networking.k8s.io/v1
@@ -24,9 +24,9 @@ spec:
   policyTypes: [Ingress]
   ingress:
     - from:
-        - podSelector:
+        - podSelector:   # sleziona i pod dalle labels
             matchLabels:
-              app: web
+              app: web   # mongo raggiungibile solo dai pod con labels "app: web"
       ports:
         - port: 27017
 ---
@@ -39,12 +39,12 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app: web
+      app: web   # prende tutti i pod in ingress con labels "app: web"
   policyTypes: [Ingress]
   ingress:
     - from:
-        - namespaceSelector:
+        - namespaceSelector:   # tipo di policy per selezionare le risorse nella netowrk policy tramite namespace
             matchLabels:
-              kubernetes.io/metadata.name: ingress-nginx
+              kubernetes.io/metadata.name: ingress-nginx   # accetta tutto il namespace ingress-ngingx
       ports:
         - port: 8000
