@@ -17,6 +17,6 @@ spec:
   syncPolicy:
     automated:
       prune: true # se ci sono risorse in più le elimina
-      selfHeal: true # se trovi conflitti -> guarda il codice git
+      selfHeal: false # con TRUE: se trovi conflitti -> guarda il codice git
     syncOptions:
       - CreateNamespace=true # crea il namespace se non esiste

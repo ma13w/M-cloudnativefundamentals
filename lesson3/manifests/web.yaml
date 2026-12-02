@@ -48,10 +48,10 @@ spec:
             periodSeconds: 10
           resources:
             requests:
-              cpu: 50m
-              memory: 64Mi
+              cpu: 50m # quanto richiesto all'inizio dell'app
+              memory: 64Mi # 64Mb
             limits:
-              memory: 128Mi
+              memory: 128Mi # Massimo di memoria che può utilizzare
 ---
 apiVersion: v1
 kind: Service
