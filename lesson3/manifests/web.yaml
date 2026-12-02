@@ -52,6 +52,13 @@ spec:
               memory: 64Mi # 64Mb
             limits:
               memory: 128Mi # Massimo di memoria che può utilizzare
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+            seccompProfile: { type: RuntimeDefault }
 ---
 apiVersion: v1
 kind: Service
